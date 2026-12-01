@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Bandeira de Minas Gerais</title>
+</head>
+<body>
+<canvas id="myCanvas" width="250" height="150">
+</canvas>
+<script>
+var c = document.getElementById("myCanvas");
+var context = c.getContext("2d");
+// Fundo preto
+context.fillStyle = "black";
+context.fillRect(0, 0, 250, 150);
+// Desenha o retângulo branco
+context.fillStyle = "white";
+context.fillRect(20, 15, 210, 120);
+
+// ===============================
+// TRIÂNGULO VERMELHO
+// ===============================
+
+context.fillStyle = "red";
+
+context.beginPath();
+
+context.moveTo(105, 40);   // ponta superior
+context.lineTo(72, 100);   // canto inferior esquerdo
+context.lineTo(138, 100);  // canto inferior direito
+context.lineTo(105, 40);
+
+context.fill();
+context.closePath();
+
+// ===============================
+// TEXTO "LIBERTAS"
+// ===============================
+
+context.save();
+context.fillStyle = "black";
+context.font = "8px Arial";
+
+// posiciona o texto
+context.translate(78, 86);
+
+// gira o texto
+context.rotate(-1.05);
+
+// escreve
+context.fillText("LIBERTAS", 0, 0);
+
+context.restore();
+
+// ===============================
+// TEXTO "QUÆ SERA"
+// ===============================
+
+context.save();
+
+context.fillStyle = "black";
+context.font = "8px Arial";
+
+context.translate(113, 52);
+
+// gira para acompanhar o lado direito
+context.rotate(1.05);
+
+context.fillText("QUÆ SERA", 0, 0);
+
+context.restore();
+
+
+// ===============================
+// TEXTO "TAMEN"
+// ===============================
+
+context.fillStyle = "black";
+context.font = "8px Arial";
+context.textAlign = "center";
+
+context.fillText("TAMEN", 105, 112);
+
+</script>
+
+</body>
+</html>

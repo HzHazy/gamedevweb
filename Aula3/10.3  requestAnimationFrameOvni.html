@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Método window.requestAnimationFrame</title>
+</head>
+<body>
+    <canvas id="meu_canvas" width="600" height="300"></canvas>
+    <script>
+        // Canvas e contexto
+        var canvas = document.getElementById('meu_canvas');
+        var context = canvas.getContext('2d');
+
+        // Dados da posição e tamanho da imagem
+        var x = 20;
+        var y = 100;
+
+        var e = 32;   // altura
+        var d = 64;   // largura
+
+        var imagem = new Image();
+        imagem.src = 'img/ovni.png';
+
+        // Momento inicial
+        var anterior = new Date().getTime();
+
+        // Quando a imagem carregar, iniciar a animação
+        imagem.onload = function() {
+            requestAnimationFrame(mexerOvni);
+        };
+        // Função de animação
+        function mexerOvni() {
+            // Momento atual
+            var agora = new Date().getTime();
+            // Diferença de tempo
+            var decorrido = agora - anterior;
+            // Limpar o Canvas
+            context.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+            // Desenhar o OVNI
+            context.drawImage(
+                imagem,
+                x,
+                y,
+                d,
+                e
+            );
+            // Velocidade horizontal
+            var velocidade = 100;
+            // Movimento para a direita
+            x += velocidade * decorrido / 1000;
+
+            // Verificar se chegou à borda direita
+            if (x > canvas.width) {
+                x = -d;
+            }
+
+            // Atualizar o tempo
+            anterior = agora;
+
+            // Solicitar o próximo frame
+            requestAnimationFrame(mexerOvni);
+        }
+
+    </script>
+
+</body>
+</html>
